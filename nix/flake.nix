@@ -130,7 +130,9 @@
               gcc
               pgcli
               pngpaste
-              pkgs.pi
+              (writeShellScriptBin "pi" ''
+                exec ${pkgs.nono}/bin/nono run --allow-cwd --profile nono -- ${pkgs.pi}/bin/pi "$@"
+              '')
               (writeShellScriptBin "pii" ''
                 exec "$HOME/devel/learn/configs/pi/sandbox.sh" "$@"
               '')
@@ -204,7 +206,6 @@
               initContent = ''
                 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
                 code() { cd $1;zed .; }
-                pi() { nono run --allow-cwd --profile nono -- pi "$@"; }
                 if [[ -f "$HOME/.zshrc.local" ]]; then
                   source "$HOME/.zshrc.local"
                 fi

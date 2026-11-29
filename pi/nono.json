@@ -35,6 +35,57 @@
     "allow": [],
     "deny": []
   },
+  "command_policies": {
+    "commands": {
+      "aws": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "kubectl": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "git": {
+        "from": {
+          "session": {
+            "sandbox": {
+              "fs_read": [
+                "/nix/store",
+                "$HOME/devel",
+                "$HOME/.config/git",
+                "@git:hooks-path"
+              ],
+              "fs_read_file": [
+                "@git:config-files"
+              ],
+              "fs_write": [
+                "$WORKDIR",
+                "@git:common-dir"
+              ],
+              "network": {
+                "allow_all": true
+              }
+            },
+            "invocation_policy": {
+              "default": "allow",
+              "deny": [
+                {
+                  "argv": { "contains": ["commit"] },
+                  "reason": "git commit not allowed"
+                },
+                {
+                  "argv": { "contains": ["commit-tree"] },
+                  "reason": "git commit-tree not allowed"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
   "filesystem": {
     "allow": [
       "$HOME/.pi",
@@ -50,7 +101,9 @@
     ],
     "write": [],
     "allow_file": [],
-    "read_file": [],
+    "read_file": [
+      "$HOME/.CFUserTextEncoding"
+    ],
     "write_file": [],
     "unix_socket": [],
     "unix_socket_bind": [],
