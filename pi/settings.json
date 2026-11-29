@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.1",
   "packages": [
     "npm:@plannotator/pi-extension",
     "npm:@upstash/context7-pi",
@@ -14,7 +14,8 @@
         "skills/refactor",
         "skills/pr-address-feedback"
       ]
-    }
+    },
+    "git:github.com/NVlabs/SoL-Pi"
   ],
   "defaultThinkingLevel": "medium",
   "defaultProvider": "github-copilot",
@@ -27,8 +28,8 @@
   "enableInstallTelemetry": false,
   "theme": "system",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.42",
-    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.20.0",
+    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.47",
+    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.22.0",
     "{\"source\":\"npm:pi-claude-code-ui\",\"scope\":\"user\"}": "1.0.109"
   }
 }
