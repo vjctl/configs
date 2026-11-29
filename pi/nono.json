@@ -41,7 +41,7 @@
       "$HOME/.cursor",
       "$HOME/.npm",
       "$HOME/.plannotator",
-      "$HOME/.local/state/pi"
+      "$HOME/.cache"
     ],
     "read": [
       "$HOME/devel",
