@@ -74,7 +74,6 @@
               "notunes"
               "rectangle"
               "slack"
-              "t3-code"
               "thaw"
               "zed"
             ];

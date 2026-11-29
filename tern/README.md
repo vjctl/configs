@@ -11,7 +11,6 @@ cp tern/settings.json "$HOME/Library/Application Support/Tern/settings.json";
 ```
 
 ```sh
-tern plugin install github.com/getpipher/tern-status
 tern plugin install github.com/olegpulatov/pane-highlight
 tern plugin install github.com/ITSyndicate25/tern-mizu
 ```
