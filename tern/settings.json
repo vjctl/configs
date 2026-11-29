@@ -5,23 +5,25 @@
   "copy_on_select": true,
   "cursor": {
     "shape": "underline",
-    "blink": false
+    "blink": false,
+    "trail": "blaze"
   },
   "link_click": "Command",
   "link_target": "Browser",
   "paste": {
     "confirm_if_large": true
   },
-  "layout": "Float",
+  "layout": "Dock",
   "font_size": 15,
+  "font_thicken": true,
+  "font_thicken_strength": 120,
   "agent_command": "pi",
-  "pane_headers": "Split",
+  "tabs_autohide": true,
+  "wheel_tabs": true,
+  "unfocused_dim": 30,
   "widgets": [
     {
-      "id": "cwd"
-    },
-    {
-      "id": "git"
+      "id": "agents"
     },
     {
       "id": "run"
@@ -30,15 +32,22 @@
       "id": "spacer"
     },
     {
-      "id": "lines"
-    },
-    {
       "id": "size"
     },
     {
-      "id": "status"
+      "id": "cpu"
+    },
+    {
+      "id": "memory"
+    },
+    {
+      "id": "gpu"
+    },
+    {
+      "id": "network"
     }
   ],
+  "widget_look": "divided",
   "opacity": 70,
   "blur": 100,
   "prompt_style": "spaceship",
@@ -70,6 +79,7 @@
   "start_folder": "~/devel/",
   "new_blocks": "Ask",
   "reconnect_hosts": false,
+  "snap_text": true,
   "files": {
     "auto_save": {
       "after_delay": 1000
