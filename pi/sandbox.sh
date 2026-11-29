@@ -128,8 +128,9 @@ docker run --rm "${TTY_FLAGS[@]}" \
   --mount "type=bind,src=${HOME}/devel,dst=/root/devel,readonly" \
   --mount "type=bind,src=${PWD},dst=${WORKDIR}" \
   --mount "type=bind,src=${HOME}/.pi,dst=/root/.pi" \
-  --mount "type=volume,src=${EXTENSIONS},dst=/root/.pi/agent/npm" \
+  --mount "type=volume,src=${CACHE},dst=/root/.pi/agent/bin" \
   --mount "type=volume,src=${CACHE},dst=/root/.cache" \
+  --mount "type=volume,src=${EXTENSIONS},dst=/root/.pi/agent/npm" \
   --mount "type=bind,src=${HOME}/.cursor,dst=/root/.cursor" \
   --mount "type=bind,src=${CLIP},dst=/clip,readonly" \
   --workdir "${WORKDIR}" \

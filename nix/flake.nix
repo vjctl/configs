@@ -203,7 +203,7 @@
               initContent = ''
                 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
                 code() { cd $1;zed .; }
-                pi() { nono run --profile nono --allow-cwd -- env XDG_STATE_HOME="$HOME/.pi/agent" "$@"; }
+                pi() { nono run --profile nono -- pi "$@"; }
                 if [[ -f "$HOME/.zshrc.local" ]]; then
                   source "$HOME/.zshrc.local"
                 fi

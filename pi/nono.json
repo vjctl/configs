@@ -39,11 +39,14 @@
     "allow": [
       "$HOME/.pi",
       "$HOME/.cursor",
-      "$HOME/.npm"
+      "$HOME/.npm",
+      "$HOME/.plannotator",
+      "$HOME/.local/state/pi"
     ],
     "read": [
       "$HOME/devel",
-      "$HOME/.config/git"
+      "$HOME/.config/git",
+      "$HOME/.agents/"
     ],
     "write": [],
     "allow_file": [],
@@ -100,7 +103,9 @@
       "COLORTERM",
       "LANG",
       "LC_*",
-      "TMPDIR"
+      "TMPDIR",
+      "*_CA_*",
+      "*SSL_*"
     ],
     "deny_vars": [],
     "case_insensitive_vars": false,
@@ -110,7 +115,7 @@
   "credential_providers": {},
   "credential_routes": [],
   "workdir": {
-    "access": "none"
+    "access": "readwrite"
   },
   "hooks": {},
   "session_hooks": {},
