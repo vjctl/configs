@@ -39,6 +39,7 @@ RUN apt-get update \
     build-essential \
     ca-certificates \
     curl \
+    fd-find \
     gh \
     git \
     jq \
