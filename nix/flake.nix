@@ -116,6 +116,7 @@
               imagemagick
               jq
               k9s
+              ketch
               kubecolor
               kubectl
               kubernetes-helm
