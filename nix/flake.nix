@@ -69,12 +69,13 @@
               "docker-desktop"
               "google-chrome"
               "grammarly-desktop"
-              "thaw"
               "microsoft-outlook"
               "microsoft-teams"
               "notunes"
               "rectangle"
               "slack"
+              "t3-code"
+              "thaw"
               "zed"
             ];
           };
@@ -111,8 +112,10 @@
               awscli2
               docker-credential-helpers
               eksctl
-              # herdr
+              gcc
+              gnumake
               gnupg
+              # herdr
               imagemagick
               jq
               k9s
@@ -120,31 +123,29 @@
               kubecolor
               kubectl
               kubernetes-helm
+              lazygit
               nodejs_24
               neovim
               nono
-              tree-sitter
-              ripgrep
-              lazygit
-              gnumake
-              gcc
+              # paseo.packages.${system}.default
               pgcli
-              pngpaste
               (writeShellScriptBin "pi" ''
                 exec ${pkgs.nono}/bin/nono run --allow-cwd --profile nono -- ${pkgs.pi}/bin/pi "$@"
               '')
               (writeShellScriptBin "pii" ''
                 exec "$HOME/devel/learn/configs/pi/sandbox.sh" "$@"
               '')
-              # paseo.packages.${system}.default
+              pngpaste
               pomerium-cli
               ripgrep
+              ripgrep
               tenv
+              tree-sitter
               uv
               watch
               wget
-              ytt
               yq-go
+              ytt
             ];
 
             # services.ollama = {
