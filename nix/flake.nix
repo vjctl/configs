@@ -204,7 +204,7 @@
               initContent = ''
                 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
                 code() { cd $1;zed .; }
-                pi() { nono run --profile nono -- pi "$@"; }
+                pi() { nono run --allow-cwd --profile nono -- pi "$@"; }
                 if [[ -f "$HOME/.zshrc.local" ]]; then
                   source "$HOME/.zshrc.local"
                 fi
