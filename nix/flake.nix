@@ -61,7 +61,7 @@
 
             taps = [];
 
-            brews = [];
+            brews = ["dicklesworthstone/tap/dcg"];
 
             casks = [
               "1password"
@@ -121,6 +121,7 @@
               kubernetes-helm
               nodejs_24
               neovim
+              nono
               tree-sitter
               ripgrep
               lazygit
@@ -128,8 +129,8 @@
               gcc
               pgcli
               pngpaste
-              # pkgs.pi
-              (writeShellScriptBin "pi" ''
+              pkgs.pi
+              (writeShellScriptBin "pii" ''
                 exec "$HOME/devel/learn/configs/pi/sandbox.sh" "$@"
               '')
               # paseo.packages.${system}.default
@@ -202,6 +203,7 @@
               initContent = ''
                 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
                 code() { cd $1;zed .; }
+                pi() { nono run --profile nono --allow-cwd -- env XDG_STATE_HOME="$HOME/.pi/agent" "$@"; }
                 if [[ -f "$HOME/.zshrc.local" ]]; then
                   source "$HOME/.zshrc.local"
                 fi
