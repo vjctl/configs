@@ -5,7 +5,6 @@
     "npm:@upstash/context7-pi",
     "npm:pi-cursor-sdk",
     "npm:pi-atelier",
-    "npm:@luan.sh/pi-prompt-storage",
     "npm:@thinkrail/pi-ask-user-question",
     {
       "source": "git:github.com/github/awesome-copilot",

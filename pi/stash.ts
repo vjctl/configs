@@ -41,7 +41,7 @@ async function toggle(ctx: ExtensionContext): Promise<void> {
 }
 
 export default function (pi: ExtensionAPI) {
-  pi.registerShortcut("ctrl+shift+s", { description: "Stash / restore prompt", handler: toggle });
+  pi.registerShortcut("alt+s", { description: "Stash / restore prompt", handler: toggle });
   pi.registerCommand("stash", {
     description: "Stash editor text, or restore newest draft if empty",
     handler: (_args, ctx) => toggle(ctx),
