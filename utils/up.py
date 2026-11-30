@@ -11,7 +11,7 @@ import time
 import pyautogui
 
 PID_FILE = "/tmp/up.pid"
-WIGGLE = 1
+
 
 def _is_running() -> bool:
     if not os.path.exists(PID_FILE):
@@ -84,26 +84,11 @@ def _detached() -> None:
 
 
 def wiggle():
-    global WIGGLE
     try:
-        pyautogui.FAILSAFE = False
-        pyautogui.move(WIGGLE, 0, duration=0)
-        WIGGLE = -WIGGLE
-    except Exception:
-        pass
-
-
-def _start() -> "subprocess.Popen | None":
-    try:
-        return subprocess.Popen(["caffeinate", "-d", "-i", "-s", "-w", str(os.getpid())])
-    except OSError:
-        return None
-
-
-def _active() -> None:
-    try:
-        subprocess.run(["caffeinate", "-u", "-t", "5"], timeout=10, check=False)
-    except (OSError, subprocess.SubprocessError):
+        x, y = pyautogui.position()
+        pyautogui.move(1, 0, duration=0)
+        pyautogui.move(-1, 0, duration=0)
+    except pyautogui.FailSafeException:
         pass
 
 
@@ -129,13 +114,9 @@ def main() -> None:
     signal.signal(signal.SIGINT, _handler)
     signal.signal(signal.SIGTERM, _handler)
 
-    _up = _start()
     while not stop:
-        if _up is not None and _up.poll() is not None:
-            _up = _start()
         wiggle()
-        _active()
-        for _ in range(max(1, int(args.interval / 0.2))):
+        for _ in range(int(args.interval / 0.2)):
             if stop:
                 break
             time.sleep(0.2)
