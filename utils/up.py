@@ -10,10 +10,10 @@ import time
 
 import pyautogui
 
-PID_FILE = "/tmp/awake.pid"
+PID_FILE = "/tmp/up.pid"
+WIGGLE = 1
 
-
-def _is_already_running() -> bool:
+def _is_running() -> bool:
     if not os.path.exists(PID_FILE):
         return False
     try:
@@ -25,13 +25,13 @@ def _is_already_running() -> bool:
         return False
 
 
-def _write_pid_file() -> None:
+def _write() -> None:
     with open(PID_FILE, "w") as f:
         f.write(str(os.getpid()))
-    atexit.register(_cleanup_pid_file)
+    atexit.register(_cleanup)
 
 
-def _cleanup_pid_file() -> None:
+def _cleanup() -> None:
     try:
         os.remove(PID_FILE)
     except OSError:
@@ -39,7 +39,7 @@ def _cleanup_pid_file() -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="keepup")
+    p = argparse.ArgumentParser(description="up")
     p.add_argument(
         "-i", "--interval",
         type=float,
@@ -54,8 +54,8 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def _spawn_detached_background_process() -> None:
-    if os.environ.get("AWAKE_DAEMON") == "1":
+def _detached() -> None:
+    if os.environ.get("UP_DAEMON") == "1":
         return
 
     # Relaunch with the same args but without -d/--daemon to avoid recursion
@@ -66,7 +66,7 @@ def _spawn_detached_background_process() -> None:
         child_argv.append(arg)
 
     env = dict(os.environ)
-    env["AWAKE_DAEMON"] = "1"
+    env["UP_DAEMON"] = "1"
 
     with open("/dev/null", "rb", 0) as devnull_in, open("/dev/null", "wb", 0) as devnull_out:
         p = subprocess.Popen(
@@ -79,28 +79,45 @@ def _spawn_detached_background_process() -> None:
             env=env,
         )
 
-    print(f"spawned process (pid={p.pid})")
+    print(f"{p.pid}")
     raise SystemExit(0)
 
 
 def wiggle():
+    global WIGGLE
     try:
-        pyautogui.move(1, 0, duration=0)
-    except pyautogui.FailSafeException:
+        pyautogui.FAILSAFE = False
+        pyautogui.move(WIGGLE, 0, duration=0)
+        WIGGLE = -WIGGLE
+    except Exception:
+        pass
+
+
+def _start() -> "subprocess.Popen | None":
+    try:
+        return subprocess.Popen(["caffeinate", "-d", "-i", "-s", "-w", str(os.getpid())])
+    except OSError:
+        return None
+
+
+def _active() -> None:
+    try:
+        subprocess.run(["caffeinate", "-u", "-t", "5"], timeout=10, check=False)
+    except (OSError, subprocess.SubprocessError):
         pass
 
 
 def main() -> None:
     args = parse_args()
 
-    if _is_already_running():
-        print("keepup is already running")
+    if _is_running():
+        print("already running")
         sys.exit(0)
 
     if args.daemon:
-        _spawn_detached_background_process()
+        _detached()
 
-    _write_pid_file()
+    _write()
 
     stop = False
 
@@ -112,9 +129,13 @@ def main() -> None:
     signal.signal(signal.SIGINT, _handler)
     signal.signal(signal.SIGTERM, _handler)
 
+    _up = _start()
     while not stop:
+        if _up is not None and _up.poll() is not None:
+            _up = _start()
         wiggle()
-        for _ in range(int(args.interval / 0.2)):
+        _active()
+        for _ in range(max(1, int(args.interval / 0.2))):
             if stop:
                 break
             time.sleep(0.2)
