@@ -129,7 +129,7 @@
               # paseo.packages.${system}.default
               pgcli
               (writeShellScriptBin "pi" ''
-                exec ${pkgs.nono}/bin/nono run --allow-cwd --profile nono -- ${pkgs.pi}/bin/pi "$@"
+                exec ${pkgs.nono}/bin/nono run --silent --allow-cwd --profile nono -- ${pkgs.pi}/bin/pi "$@"
               '')
               (writeShellScriptBin "pii" ''
                 exec "$HOME/devel/learn/configs/pi/sandbox.sh" "$@"
