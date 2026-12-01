@@ -88,6 +88,7 @@
           home-manager.backupFileExtension = "backup";
           home-manager.users.${username} = { pkgs, ... }: {
             home.stateVersion = "26.11";
+            home.enableNixpkgsReleaseCheck = false;
             home.sessionVariables = {
               HOMEBREW_NO_AUTO_UPDATE = "1";
               HOMEBREW_NO_ENV_HINTS = "1";

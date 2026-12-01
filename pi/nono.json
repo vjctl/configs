@@ -75,7 +75,7 @@
     "allow_http2": false,
     "allow_domain": [],
     "deny_domain": [],
-    "open_port": [],
+    "open_port": [0],
     "open_port_range": [],
     "listen_port": [],
     "listen_port_range": [],
