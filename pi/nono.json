@@ -13,7 +13,7 @@
   },
   "filesystem": {
     "allow": ["$HOME/.pi", "$HOME/.cursor", "$HOME/.npm", "$HOME/.plannotator", "$HOME/.cache"],
-    "read": ["$HOME/devel", "$HOME/.config/git", "$HOME/.agents"],
+    "read": ["$HOME/devel", "$HOME/.config/git", "$HOME/.config/gh", "$HOME/.agents"],
     "read_file": ["$HOME/.CFUserTextEncoding"],
     "suppress_save_prompt": ["~/.CFUserTextEncoding"]
   },
