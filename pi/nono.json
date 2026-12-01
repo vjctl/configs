@@ -1,28 +1,251 @@
 {
-  "extends": "default",
-  "meta": { "name": "pi" },
-  "groups": {
-    "include": ["node_runtime", "python_runtime", "nix_runtime", "git_config", "unlink_protection"],
-    "exclude": ["homebrew_macos", "homebrew_linux", "user_tools"]
+  "extends": [
+    "default"
+  ],
+  "meta": {
+    "name": "pi",
+    "version": "",
+    "description": null,
+    "author": null
   },
-  "command_policies": {
-    "commands": {
-      "aws": { "from": { "session": "deny" } },
-      "kubectl": { "from": { "session": "deny" } }
-    }
+  "security": {
+    "signal_mode": null,
+    "process_info_mode": null,
+    "ipc_mode": null,
+    "capability_elevation": null,
+    "approval_backends": {},
+    "approval_defaults": null,
+    "wsl2_proxy_policy": null
+  },
+  "groups": {
+    "include": [
+      "node_runtime",
+      "python_runtime",
+      "nix_runtime",
+      "git_config",
+      "unlink_protection"
+    ],
+    "exclude": [
+      "homebrew_macos",
+      "homebrew_linux",
+      "user_tools"
+    ]
+  },
+  "commands": {
+    "allow": [],
+    "deny": []
   },
   "filesystem": {
-    "allow": ["$HOME/.pi", "$HOME/.cursor", "$HOME/.npm", "$HOME/.plannotator", "$HOME/.cache"],
-    "read": ["$HOME/devel", "$HOME/.config/git", "$HOME/.config/gh", "$HOME/.agents"],
-    "read_file": ["$HOME/.CFUserTextEncoding"],
-    "suppress_save_prompt": ["~/.CFUserTextEncoding"]
+    "allow": [
+      "$HOME/.pi",
+      "$HOME/.cursor",
+      "$HOME/.npm",
+      "$HOME/.plannotator",
+      "$HOME/.cache"
+    ],
+    "read": [
+      "$HOME/devel",
+      "$HOME/.config/git",
+      "$HOME/.config/gh",
+      "$HOME/.agents"
+    ],
+    "write": [],
+    "allow_file": [
+      "/model",
+      "~/.config/gh/config.yml"
+    ],
+    "read_file": [
+      "$HOME/.CFUserTextEncoding"
+    ],
+    "write_file": [],
+    "unix_socket": [],
+    "unix_socket_bind": [],
+    "unix_socket_dir": [],
+    "unix_socket_dir_bind": [],
+    "unix_socket_subtree": [],
+    "unix_socket_subtree_bind": [],
+    "deny": [],
+    "bypass_protection": [],
+    "suppress_save_prompt": [
+      "~/.CFUserTextEncoding"
+    ]
   },
+  "network": {
+    "block": false,
+    "allow_http2": false,
+    "allow_domain": [],
+    "deny_domain": [],
+    "open_port": [],
+    "open_port_range": [],
+    "listen_port": [],
+    "listen_port_range": [],
+    "connect_port": [],
+    "no_proxy": [],
+    "custom_credentials": {},
+    "tls_intercept": {
+      "ca_lifecycle": "trusted",
+      "ca_validity": "24h",
+      "leaf_validity": "15m"
+    },
+    "upstream_proxy": null,
+    "upstream_bypass": []
+  },
+  "diagnostics": {
+    "suppress_system_services": [],
+    "redaction": {
+      "extra_env_vars": []
+    },
+    "network_denial_audit": {}
+  },
+  "linux": {
+    "af_unix_mediation": null,
+    "sandbox_policy": null
+  },
+  "env_credentials": {},
   "environment": {
-    "allow_vars": ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "COLORTERM", "LANG", "LC_*", "TMPDIR", "*_CA_*", "*SSL_*"]
+    "allow_vars": [
+      "PATH",
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "SHELL",
+      "TERM",
+      "COLORTERM",
+      "LANG",
+      "LC_*",
+      "TMPDIR",
+      "*_CA_*",
+      "*SSL_*"
+    ],
+    "deny_vars": [],
+    "case_insensitive_vars": false,
+    "set_vars": {}
   },
-  "workdir": { "access": "readwrite" },
+  "command_policies": {
+    "executable_dirs": [],
+    "allow_writable_executables": false,
+    "entrypoint": null,
+    "approval_backends": {},
+    "approval_defaults": {
+      "backend": null,
+      "timeout_secs": null
+    },
+    "credentials": {
+      "github-actions": {
+        "type": "proxy",
+        "upstream": "https://api.github.com",
+        "credential_key": "keyring://gh:github.com/vijay-jothi_prlb?decode=go-keyring",
+        "env_var": "GH_TOKEN",
+        "inject_header": "Authorization",
+        "credential_format": "Bearer {}"
+      }
+    },
+    "commands": {
+      "gh": {
+        "executable": "/nix/store/8nvbn7pvjwfg6aqaz4sns4ga5s05yq00-gh-2.103.2/bin/.gh-wrapped",
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny",
+              "allow": [{ "argv": { "prefix": ["run", "view"] } }]
+            },
+            "sandbox": {
+              "fs_read": ["$WORKDIR"],
+              "fs_read_file": [
+                "$HOME/.config/gh/hosts.yml",
+                "$HOME/.config/gh/config.yml",
+                "$HOME/.CFUserTextEncoding"
+              ],
+              "fs_write": ["$HOME/.cache/gh"],
+              "network": {
+                "allow_domain": ["*.actions.githubusercontent.com", "*.blob.core.windows.net"]
+              },
+              "environment": {
+                "allow_vars": ["PATH", "HOME", "LANG", "LC_*", "TERM", "TMPDIR", "GH_TOKEN", "SSL_CERT_FILE"],
+                "set_vars": {
+                  "GH_PROMPT_DISABLED": "1",
+                  "GH_NO_UPDATE_NOTIFIER": "1",
+                  "GH_TELEMETRY": "false",
+                  "GH_PAGER": "cat"
+                }
+              },
+              "credentials": [
+                {
+                  "name": "github-actions",
+                  "endpoint_policy": {
+                    "default": "deny",
+                    "allow": [
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/jobs" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/artifacts" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/logs" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*/jobs" },
+                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*/logs" },
+                      { "method": "GET", "path": "/repos/*/*/actions/jobs/*" },
+                      { "method": "GET", "path": "/repos/*/*/actions/jobs/*/logs" },
+                      { "method": "GET", "path": "/repos/*/*/actions/workflows/*" },
+                      { "method": "GET", "path": "/repos/*/*/check-runs/*/annotations" }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "aws": {
+        "executable": null,
+        "allow_writable_executable": false,
+        "can_use": [],
+        "export_env": [],
+        "sandbox": null,
+        "from": {
+          "session": "deny"
+        },
+        "allow_direct_exec_bypass": [],
+        "allow_direct_exec_bypass_with_credentials": false
+      },
+      "kubectl": {
+        "executable": null,
+        "allow_writable_executable": false,
+        "can_use": [],
+        "export_env": [],
+        "sandbox": null,
+        "from": {
+          "session": "deny"
+        },
+        "allow_direct_exec_bypass": [],
+        "allow_direct_exec_bypass_with_credentials": false
+      }
+    },
+    "deny_direct_exec_bypass": [],
+    "session_export_env": []
+  },
+  "credential_capture": {},
+  "credential_providers": {},
+  "credential_routes": [],
+  "workdir": {
+    "access": "readwrite"
+  },
+  "hooks": {},
+  "session_hooks": {},
   "rollback": {
-    "exclude_patterns": ["node_modules", ".next", "__pycache__", "target", ".pi"],
-    "exclude_globs": ["*.tmp.[0-9]*.[0-9]*"]
-  }
+    "exclude_patterns": [
+      "node_modules",
+      ".next",
+      "__pycache__",
+      "target",
+      ".pi"
+    ],
+    "exclude_globs": [
+      "*.tmp.[0-9]*.[0-9]*"
+    ]
+  },
+  "skipdirs": [],
+  "packs": [],
+  "command_args": [],
+  "unsafe_macos_seatbelt_rules": [
+    "(allow user-preference-read)"
+  ]
 }
