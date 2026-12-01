@@ -123,7 +123,7 @@
               kubectl
               kubernetes-helm
               lazygit
-              nodejs_24
+              nodejs_latest
               neovim
               nono
               # paseo.packages.${system}.default

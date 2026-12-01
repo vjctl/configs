@@ -1,191 +1,28 @@
 {
-  "extends": [
-    "default"
-  ],
-  "meta": {
-    "name": "pi",
-    "version": "1.0.0",
-    "description": null,
-    "author": null
-  },
-  "security": {
-    "signal_mode": null,
-    "process_info_mode": null,
-    "ipc_mode": null,
-    "capability_elevation": false,
-    "approval_backends": {},
-    "approval_defaults": null,
-    "wsl2_proxy_policy": null
-  },
+  "extends": "default",
+  "meta": { "name": "pi" },
   "groups": {
-    "include": [
-      "node_runtime",
-      "python_runtime",
-      "nix_runtime",
-      "git_config",
-      "unlink_protection"
-    ],
-    "exclude": [
-      "homebrew_macos",
-      "homebrew_linux",
-      "user_tools"
-    ]
-  },
-  "commands": {
-    "allow": [],
-    "deny": []
+    "include": ["node_runtime", "python_runtime", "nix_runtime", "git_config", "unlink_protection"],
+    "exclude": ["homebrew_macos", "homebrew_linux", "user_tools"]
   },
   "command_policies": {
     "commands": {
-      "aws": {
-        "from": {
-          "session": "deny"
-        }
-      },
-      "kubectl": {
-        "from": {
-          "session": "deny"
-        }
-      },
-      "git": {
-        "from": {
-          "session": {
-            "sandbox": {
-              "fs_read": [
-                "/nix/store",
-                "$HOME/devel",
-                "$HOME/.config/git",
-                "@git:hooks-path"
-              ],
-              "fs_read_file": [
-                "@git:config-files"
-              ],
-              "fs_write": [
-                "$WORKDIR",
-                "@git:common-dir"
-              ],
-              "network": {
-                "allow_all": true
-              }
-            },
-            "invocation_policy": {
-              "default": "allow",
-              "deny": [
-                {
-                  "argv": { "contains": ["commit"] },
-                  "reason": "git commit not allowed"
-                },
-                {
-                  "argv": { "contains": ["commit-tree"] },
-                  "reason": "git commit-tree not allowed"
-                }
-              ]
-            }
-          }
-        }
-      }
+      "aws": { "from": { "session": "deny" } },
+      "kubectl": { "from": { "session": "deny" } }
     }
   },
   "filesystem": {
-    "allow": [
-      "$HOME/.pi",
-      "$HOME/.cursor",
-      "$HOME/.npm",
-      "$HOME/.plannotator",
-      "$HOME/.cache"
-    ],
-    "read": [
-      "$HOME/devel",
-      "$HOME/.config/git",
-      "$HOME/.agents/"
-    ],
-    "write": [],
-    "allow_file": [],
-    "read_file": [
-      "$HOME/.CFUserTextEncoding"
-    ],
-    "write_file": [],
-    "unix_socket": [],
-    "unix_socket_bind": [],
-    "unix_socket_dir": [],
-    "unix_socket_dir_bind": [],
-    "unix_socket_subtree": [],
-    "unix_socket_subtree_bind": [],
-    "deny": [],
-    "bypass_protection": [],
-    "suppress_save_prompt": [
-      "~/.CFUserTextEncoding"
-    ]
+    "allow": ["$HOME/.pi", "$HOME/.cursor", "$HOME/.npm", "$HOME/.plannotator", "$HOME/.cache"],
+    "read": ["$HOME/devel", "$HOME/.config/git", "$HOME/.agents"],
+    "read_file": ["$HOME/.CFUserTextEncoding"],
+    "suppress_save_prompt": ["~/.CFUserTextEncoding"]
   },
-  "network": {
-    "block": false,
-    "allow_http2": false,
-    "allow_domain": [],
-    "deny_domain": [],
-    "open_port": [],
-    "open_port_range": [],
-    "listen_port": [],
-    "listen_port_range": [],
-    "connect_port": [],
-    "no_proxy": [],
-    "custom_credentials": {},
-    "tls_intercept": null,
-    "upstream_proxy": null,
-    "upstream_bypass": []
-  },
-  "diagnostics": {
-    "suppress_system_services": [],
-    "redaction": {
-      "extra_env_vars": []
-    },
-    "network_denial_audit": {}
-  },
-  "linux": {
-    "af_unix_mediation": null,
-    "sandbox_policy": null
-  },
-  "env_credentials": {},
   "environment": {
-    "allow_vars": [
-      "PATH",
-      "HOME",
-      "USER",
-      "LOGNAME",
-      "SHELL",
-      "TERM",
-      "COLORTERM",
-      "LANG",
-      "LC_*",
-      "TMPDIR",
-      "*_CA_*",
-      "*SSL_*"
-    ],
-    "deny_vars": [],
-    "case_insensitive_vars": false,
-    "set_vars": {}
+    "allow_vars": ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "COLORTERM", "LANG", "LC_*", "TMPDIR", "*_CA_*", "*SSL_*"]
   },
-  "credential_capture": {},
-  "credential_providers": {},
-  "credential_routes": [],
-  "workdir": {
-    "access": "readwrite"
-  },
-  "hooks": {},
-  "session_hooks": {},
+  "workdir": { "access": "readwrite" },
   "rollback": {
-    "exclude_patterns": [
-      "node_modules",
-      ".next",
-      "__pycache__",
-      "target",
-      ".pi"
-    ],
-    "exclude_globs": [
-      "*.tmp.[0-9]*.[0-9]*"
-    ]
-  },
-  "skipdirs": [],
-  "packs": [],
-  "command_args": [],
-  "unsafe_macos_seatbelt_rules": []
+    "exclude_patterns": ["node_modules", ".next", "__pycache__", "target", ".pi"],
+    "exclude_globs": ["*.tmp.[0-9]*.[0-9]*"]
+  }
 }
