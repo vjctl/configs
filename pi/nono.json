@@ -47,7 +47,8 @@
       "$HOME/devel",
       "$HOME/.config/git",
       "$HOME/.config/gh",
-      "$HOME/.agents"
+      "$HOME/.agents",
+      "$HOME/Library/Caches"
     ],
     "write": [],
     "allow_file": [
@@ -119,7 +120,9 @@
     ],
     "deny_vars": [],
     "case_insensitive_vars": false,
-    "set_vars": {}
+    "set_vars": {
+      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA"
+    }
   },
   "command_policies": {
     "executable_dirs": [],
