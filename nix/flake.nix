@@ -130,6 +130,7 @@
               # paseo.packages.${system}.default
               pgcli
               (writeShellScriptBin "pi" ''
+                export GH_TOKEN="$(${pkgs.gh}/bin/gh auth token)"
                 exec ${pkgs.nono}/bin/nono run --allow-cwd --profile nono -- ${pkgs.pi}/bin/pi "$@"
               '')
               (writeShellScriptBin "pii" ''

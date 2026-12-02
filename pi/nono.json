@@ -41,7 +41,8 @@
       "$HOME/.cursor",
       "$HOME/.npm",
       "$HOME/.plannotator",
-      "$HOME/.cache"
+      "$HOME/.cache",
+      "$HOME/.agents"
     ],
     "read": [
       "$HOME/devel",
@@ -121,7 +122,10 @@
     "deny_vars": [],
     "case_insensitive_vars": false,
     "set_vars": {
-      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA"
+      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA",
+      "PI_CURSOR_NATIVE_TOOLS": "0",
+      "PI_CURSOR_EXPOSE_BUILTIN_TOOLS": "1",
+      "PI_CURSOR_SETTING_SOURCES": "none"
     }
   },
   "command_policies": {
@@ -137,7 +141,7 @@
       "github-actions": {
         "type": "proxy",
         "upstream": "https://api.github.com",
-        "credential_key": "keyring://gh:github.com/vijay-jothi_prlb?decode=go-keyring",
+        "credential_key": "env://GH_TOKEN",
         "env_var": "GH_TOKEN",
         "inject_header": "Authorization",
         "credential_format": "Bearer {}"
@@ -145,24 +149,40 @@
     },
     "commands": {
       "gh": {
-        "executable": "/nix/store/8nvbn7pvjwfg6aqaz4sns4ga5s05yq00-gh-2.103.2/bin/.gh-wrapped",
+        "executable": "@GH_EXECUTABLE@",
         "from": {
           "session": {
             "invocation_policy": {
               "default": "deny",
-              "allow": [{ "argv": { "prefix": ["run", "view"] } }]
+              "allow": [
+                { "argv": { "prefix": ["auth", "status"] } },
+                { "argv": { "prefix": ["run", "view"] } },
+                { "argv": { "prefix": ["run", "list"] } },
+                { "argv": { "prefix": ["pr", "view"] } },
+                { "argv": { "prefix": ["pr", "list"] } },
+                { "argv": { "prefix": ["pr", "diff"] } },
+                { "argv": { "prefix": ["pr", "checks"] } },
+                { "argv": { "prefix": ["pr", "status"] } },
+                { "argv": { "prefix": ["issue", "view"] } },
+                { "argv": { "prefix": ["issue", "list"] } },
+                { "argv": { "prefix": ["issue", "status"] } },
+                { "argv": { "prefix": ["repo", "view"] } },
+                { "argv": { "prefix": ["repo", "list"] } },
+                { "argv": { "prefix": ["workflow", "view"] } },
+                { "argv": { "prefix": ["workflow", "list"] } },
+                { "argv": { "prefix": ["release", "view"] } },
+                { "argv": { "prefix": ["release", "list"] } }
+              ]
             },
             "sandbox": {
-              "fs_read": ["$WORKDIR"],
+              "fs_read": ["$WORKDIR", "/nix/store", "/etc/profiles", "/run/current-system/sw", "$HOME/.config/git"],
               "fs_read_file": [
                 "$HOME/.config/gh/hosts.yml",
                 "$HOME/.config/gh/config.yml",
                 "$HOME/.CFUserTextEncoding"
               ],
               "fs_write": ["$HOME/.cache/gh"],
-              "network": {
-                "allow_domain": ["*.actions.githubusercontent.com", "*.blob.core.windows.net"]
-              },
+              "network": {},
               "environment": {
                 "allow_vars": ["PATH", "HOME", "LANG", "LC_*", "TERM", "TMPDIR", "GH_TOKEN", "SSL_CERT_FILE"],
                 "set_vars": {
@@ -176,20 +196,8 @@
                 {
                   "name": "github-actions",
                   "endpoint_policy": {
-                    "default": "deny",
-                    "allow": [
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/jobs" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/artifacts" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/logs" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*/jobs" },
-                      { "method": "GET", "path": "/repos/*/*/actions/runs/*/attempts/*/logs" },
-                      { "method": "GET", "path": "/repos/*/*/actions/jobs/*" },
-                      { "method": "GET", "path": "/repos/*/*/actions/jobs/*/logs" },
-                      { "method": "GET", "path": "/repos/*/*/actions/workflows/*" },
-                      { "method": "GET", "path": "/repos/*/*/check-runs/*/annotations" }
-                    ]
+                    "default": "allow",
+                    "allow": []
                   }
                 }
               ]
