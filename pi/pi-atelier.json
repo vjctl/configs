@@ -80,5 +80,6 @@
     }
   ],
   "nerdFont": true,
-  "showFooter": true
+  "showFooter": true,
+  "completionNotifications": false
 }
