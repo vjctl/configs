@@ -124,10 +124,18 @@ hs() {
 }
 
 csbx() {
-  export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/ssl/certs/ca-certificates.crt}"
+  local ca=/run/ca-bundle.pem
   docker run -it --rm \
-    --env-file <(compgen -e | tr ' ' '\n' | grep -Ev '^(HOME|PATH|PWD|OLDPWD|SHELL|TMPDIR|USER|LOGNAME)$') \
-    -v "$SSL_CERT_FILE:$SSL_CERT_FILE:ro" ubuntu:latest
+    --mount "type=bind,source=${SSL_CERT_FILE},target=${ca},readonly" \
+    --env "SSL_CERT_FILE=$ca" \
+    --env "REQUESTS_ca=$ca" \
+    --env "CURL_ca=$ca" \
+    --env "AWS_ca=$ca" \
+    --env "NODE_EXTRA_CA_CERTS=$ca" \
+    --env "JAVA_OPTS=-Djavax.net.ssl.trustStore=$ca" \
+    --env "GIT_SSL_CAINFO=$ca" \
+    --env "NIX_SSL_CERT_FILE=$ca" \
+    ubuntu:latest
 }
 
 if [[ -n "$TERN_PANE" ]]; then
