@@ -44,14 +44,10 @@
       "$HOME/devel",
       "$HOME/.config/git",
       "$HOME/.config/gh",
-      "$HOME/.agents",
       "$HOME/Library"
     ],
     "write": [],
-    "allow_file": [
-      "/model",
-      "~/.config/gh/config.yml"
-    ],
+    "allow_file": [],
     "read_file": [
       "$HOME/.CFUserTextEncoding"
     ],
@@ -64,9 +60,7 @@
     "unix_socket_subtree_bind": [],
     "deny": [],
     "bypass_protection": [],
-    "suppress_save_prompt": [
-      "~/.CFUserTextEncoding"
-    ]
+    "suppress_save_prompt": []
   },
   "network": {
     "block": false,
@@ -121,7 +115,8 @@
       "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA",
       "PI_CURSOR_NATIVE_TOOLS": "0",
       "PI_CURSOR_EXPOSE_BUILTIN_TOOLS": "1",
-      "PI_CURSOR_SETTING_SOURCES": "none"
+      "PI_CURSOR_SETTING_SOURCES": "none",
+      "PI_TERN_BELL": "1"
     }
   },
   "command_policies": {
@@ -138,9 +133,7 @@
         "type": "proxy",
         "upstream": "https://api.github.com",
         "credential_key": "env://GH_TOKEN",
-        "env_var": "GH_TOKEN",
-        "inject_header": "Authorization",
-        "credential_format": "Bearer {}"
+        "env_var": "GH_TOKEN"
       }
     },
     "commands": {
@@ -174,8 +167,7 @@
               "fs_read": ["$WORKDIR", "/nix/store", "/etc/profiles", "/run/current-system/sw", "$HOME/.config/git"],
               "fs_read_file": [
                 "$HOME/.config/gh/hosts.yml",
-                "$HOME/.config/gh/config.yml",
-                "$HOME/.CFUserTextEncoding"
+                "$HOME/.config/gh/config.yml"
               ],
               "fs_write": ["$HOME/.cache/gh"],
               "network": {},
@@ -192,8 +184,7 @@
                 {
                   "name": "github-actions",
                   "endpoint_policy": {
-                    "default": "allow",
-                    "allow": []
+                    "default": "allow"
                   }
                 }
               ]
