@@ -5,6 +5,7 @@ cp ~/.pi/agent/settings.json pi
 cp ~/.pi/agent/mcp.json pi
 cp ~/.pi/agent/pi-atelier.json pi
 cp ~/.config/nono/profiles/nono.json pi
+cp ~/.pi/agent/sol-pi.json pi
 ```
 
 ```sh
