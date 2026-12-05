@@ -61,7 +61,10 @@
 
             taps = [];
 
-            brews = ["dicklesworthstone/tap/dcg"];
+            brews = [
+              "dicklesworthstone/tap/dcg"
+              "worktrunk"
+            ];
 
             casks = [
               "1password"
@@ -207,6 +210,7 @@
               envExtra = "zstyle ':autocomplete:async' enabled no";
               initContent = ''
                 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+                eval "$(command wt config shell init zsh)"
                 code() { cd $1;zed .; }
                 if [[ -f "$HOME/.zshrc.local" ]]; then
                   source "$HOME/.zshrc.local"
