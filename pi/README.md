@@ -10,7 +10,7 @@ cp ~/.pi/agent/sol-pi.json pi
 
 ```sh
 cp pi/*.json ~/.pi/agent/
-mkdir -p ~/.pi/agent/extensions && cp pi/*.ts ~/.pi/agent/extensions
+mkdir -p ~/.pi/agent/extensions && cp -r pi/extensions/ ~/.pi/agent/extensions/
 mkdir -p ~/.agents/skills && cp -r skills/ ~/.agents/skills
 mkdir -p ~/.config/nono/profiles && cp pi/nono.json ~/.config/nono/profiles
 ```
