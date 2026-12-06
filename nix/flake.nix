@@ -32,7 +32,7 @@
           nix.settings.experimental-features = "nix-command flakes";
           nix.enable = false;
 
-          # Enable TouchID for sudo in Terminal
+          # Enable TouchID for sudo
           security.pam.services.sudo_local.touchIdAuth = true;
 
           programs.zsh.enable = true;
