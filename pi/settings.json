@@ -34,6 +34,6 @@
     "{\"source\":\"npm:pi-tern\",\"scope\":\"user\"}": "1.2.0"
   },
   "copy": {
-    "copyMarkdown": "source"
+    "copyMarkdown": "rendered"
   }
 }
