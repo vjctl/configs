@@ -165,7 +165,9 @@
                 "$HOME/.config/gh/config.yml"
               ],
               "fs_write": ["$HOME/.cache/gh"],
-              "network": {},
+              "network": {
+                "allow_domain": ["*"]
+              },
               "environment": {
                 "allow_vars": ["PATH", "HOME", "LANG", "LC_*", "TERM", "TMPDIR", "GH_TOKEN", "SSL_CERT_FILE"],
                 "set_vars": {
