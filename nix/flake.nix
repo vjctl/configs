@@ -21,13 +21,30 @@
       if sudoUser != "" then sudoUser else builtins.getEnv "USER";
     hostname = builtins.getEnv "NIX_DARWIN_HOSTNAME";
     system = "aarch64-darwin";
+
+    claude = final: prev: {
+      claude-latest = prev.claude-code.override {
+        manifest = {
+          version = "2.1.340";
+          platforms."darwin-arm64" = {
+            binary = "claude.zst";
+            checksum = "5791bb4ab3fe5d8bd8486022f77ce49a16b4bc34c94679356e503e28e1a5c30a";
+          };
+        };
+      };
+    };
+
+    overlays = [
+      pi.overlays.default
+      claude
+    ];
   in
   {
     darwinConfigurations."${hostname}" = nix-darwin.lib.darwinSystem {
       inherit system;
       modules = [
         ({ pkgs, ... }: {
-          nixpkgs.overlays = [ pi.overlays.default ];
+          nixpkgs.overlays = overlays;
           nixpkgs.config.allowUnfree = true;
           nix.settings.experimental-features = "nix-command flakes";
           nix.enable = false;
@@ -69,6 +86,7 @@
             casks = [
               "1password"
               "azure-cli"
+              "claude"
               "docker-desktop"
               "google-chrome"
               "grammarly-desktop"
@@ -141,7 +159,6 @@
               '')
               pngpaste
               pomerium-cli
-              ripgrep
               ripgrep
               tenv
               tree-sitter
