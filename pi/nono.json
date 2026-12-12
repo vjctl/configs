@@ -120,11 +120,11 @@
     "deny_vars": [],
     "case_insensitive_vars": false,
     "set_vars": {
-      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA",
+      "PI_TERN_BELL": "1",
       "PI_CURSOR_EXPOSE_BUILTIN_TOOLS": "1",
-      "PI_CURSOR_NATIVE_TOOLS": "0",
       "PI_CURSOR_SETTING_SOURCES": "none",
-      "PI_TERN_BELL": "1"
+      "PI_CURSOR_NATIVE_TOOLS": "0",
+      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA"
     }
   },
   "command_policies": {
@@ -523,6 +523,10 @@
     "exclude_globs": [
       "*.tmp.[0-9]*.[0-9]*"
     ]
+  },
+  "open_urls": {
+    "allow_origins": [],
+    "allow_localhost": true
   },
   "skipdirs": [],
   "packs": [],
