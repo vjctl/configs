@@ -123,27 +123,21 @@ source $HOME/.oh-my-zsh/plugins/git/git.plugin.zsh
 
 # Custom
 alias code='zed'
-alias dev='cd $HOME/devel'
-alias learn='cd $HOME/devel/learn'
-alias sts='sh $HOME/devel/scripts/aws_sts.sh'
+alias dev='cd $HOME/Git'
+alias learn='cd $HOME/Git/learn'
+alias sts='sh $HOME/Git/scripts/aws_sts.sh'
 alias refresh='source $HOME/.zshrc'
 alias k='kubectl'
 alias kx='kubectx'
 alias tg='terragrunt'
-alias tgfmt='terragrunt hclfmt --terragrunt-check --terragrunt-diff'
 alias tf='terraform'
 #alias spyder='nohup spyder --new-instance option & disown'
-alias cmds='code $HOME/devel/linux/cmds.txt'
-alias pomerium-cli='/mnt/c/Users/User/scoop/shims/pomerium-cli.exe'
+alias cmds='code $HOME/Git/cmds.txt'
 alias notebook='nohup jupyter-notebook & disown'
 alias jupyter='docker rm pyspark && docker run -d -p 8888:8888 -e NB_UID=1000 -e GRANT_SUDO=yes --user root --name pyspark -v ~/Git:/home/jovyan/work jupyter/pyspark-notebook && docker logs pyspark'export PATH="/usr/local/opt/libpq/bin:$PATH"
 alias activate_poetry="source \"\$(poetry env list --full-path | grep Activated | cut -d' ' -f1 )/bin/activate\""
-alias devel='cd /mnt/e/linux'
-cp $HOME/.zshrc /mnt/e/linux/.zshrc_wsl
-export BROWSER=wslview
+alias devel='cd /mnt/DE6E0BB06E0B808F/'
 export DOCKER_DEFAULT_PLATFORM="linux/amd64"
-export AWS_DEFAULT_REGION="eu-west-1"
-export AWS_VAULT_BACKEND="pass"
 export LDFLAGS="-L$(brew --prefix tcl-tk)/lib"
 export CPPFLAGS="-I$(brew --prefix tcl-tk)/include"
 export PKG_CONFIG_PATH="$(brew --prefix tcl-tk)/lib/pkgconfig"
@@ -152,13 +146,6 @@ export PATH="/home/linuxbrew/.linuxbrew/opt/postgresql@16/bin:$PATH"
 export LDFLAGS="-L/home/linuxbrew/.linuxbrew/opt/postgresql@16/lib"
 export CPPFLAGS="-I/home/linuxbrew/.linuxbrew/opt/postgresql@16/include"
 export DISABLE_UNTRACKED_FILES_DIRTY="true"
-export TERRAGRUNT_TFPATH="terraform"
-export TERRAGRUNT_PROVIDER_CACHE=1
-export TERRAGRUNT_NON_INTERACTIVE=true
-export TERRAGRUNT_IGNORE_EXTERNAL_DEPENDENCIES=true
-export TERRAGRUNT_FETCH_DEPENDENCY_OUTPUT_FROM_STATE=true
-export TF_CLI_CONFIG_FILE="$HOME/.terraform.d/terraform.rc"
-
 ns() {
     kubectl config set-context --current --namespace=$1
 }
