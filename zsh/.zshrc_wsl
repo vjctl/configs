@@ -106,7 +106,7 @@ source $ZSH/oh-my-zsh.sh
 # Add Homebrew to PATH
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 eval "$(direnv hook zsh)"
-eval "$(goenv init - zsh)"
+# eval "$(goenv init - zsh)"
 
 # Add Starship to PATH
 eval -- "$(/home/linuxbrew/.linuxbrew/bin/starship init zsh --print-full-init)"
@@ -123,20 +123,19 @@ source $HOME/.oh-my-zsh/plugins/git/git.plugin.zsh
 
 # Custom
 alias code='zed'
-alias dev='cd $HOME/Git'
-alias learn='cd $HOME/Git/learn'
-alias sts='sh $HOME/Git/scripts/aws_sts.sh'
+alias dev='cd $HOME/devel'
+alias learn='cd $HOME/devel/learn'
+alias sts='sh $HOME/devel/scripts/aws_sts.sh'
 alias refresh='source $HOME/.zshrc'
 alias k='kubectl'
 alias kx='kubectx'
 alias tg='terragrunt'
 alias tf='terraform'
 #alias spyder='nohup spyder --new-instance option & disown'
-alias cmds='code $HOME/Git/cmds.txt'
+alias cmds='code $HOME/devel/cmds.txt'
 alias notebook='nohup jupyter-notebook & disown'
 alias jupyter='docker rm pyspark && docker run -d -p 8888:8888 -e NB_UID=1000 -e GRANT_SUDO=yes --user root --name pyspark -v ~/Git:/home/jovyan/work jupyter/pyspark-notebook && docker logs pyspark'export PATH="/usr/local/opt/libpq/bin:$PATH"
 alias activate_poetry="source \"\$(poetry env list --full-path | grep Activated | cut -d' ' -f1 )/bin/activate\""
-alias devel='cd /mnt/DE6E0BB06E0B808F/'
 export DOCKER_DEFAULT_PLATFORM="linux/amd64"
 export LDFLAGS="-L$(brew --prefix tcl-tk)/lib"
 export CPPFLAGS="-I$(brew --prefix tcl-tk)/include"
