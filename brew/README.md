@@ -34,6 +34,6 @@ brew tap-info --json <user/tap> | jq
 brew uninstall <user/tap>/<formula>
 brew unlink <user/tap>/<formula>
 brew untap <user/tap>
-brew cleanup
+brew cleanup --prune=all
 brew autoremove
 ```
