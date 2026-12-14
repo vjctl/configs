@@ -23,6 +23,8 @@ brew "imagemagick"
 brew "jq"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
+# Web search and scraping for agents
+brew "ketch"
 # Run local Kubernetes cluster in Docker
 brew "kind"
 # Colorize your kubectl output
