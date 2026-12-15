@@ -80,6 +80,7 @@
 
             brews = [
               "dicklesworthstone/tap/dcg"
+              "awscli"
               "worktrunk"
             ];
 
@@ -130,7 +131,6 @@
 
             # Nix Packages
             home.packages = with pkgs; [
-              awscli2
               claude-latest
               docker-credential-helpers
               eksctl
