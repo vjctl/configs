@@ -1,8 +1,7 @@
 import { spawn } from "node:child_process";
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { basename, extname, resolve } from "node:path";
-import { homedir } from "node:os";
+import { basename, extname, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Type } from "@earendil-works/pi-ai";
 import { defineTool, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -12,6 +11,12 @@ type ServerConfig = {
 	args?: string[];
 	initializationOptions?: Record<string, unknown>;
 };
+type Diagnostic = {
+	severity?: number;
+	message: string;
+	code?: string | number;
+	range: { start: { line: number; character: number } };
+};
 type Message = {
 	id?: number | string | null;
 	method?: string;
@@ -20,8 +25,12 @@ type Message = {
 	error?: { message?: string };
 };
 
-const config = JSON.parse(readFileSync(resolve(homedir(), ".pi/agent/lsp.json"), "utf8")) as {
-	servers: Record<string, ServerConfig>;
+const servers: Record<string, ServerConfig> = {
+	terraform: { command: "terraform-ls", args: ["serve"] },
+	python: { command: "pylsp" },
+	go: { command: "gopls", args: ["serve"] },
+	rust: { command: "rust-analyzer" },
+	node: { command: "typescript-language-server", args: ["--stdio"] },
 };
 
 const languages: Record<string, { server: string; id: string }> = {
@@ -40,6 +49,8 @@ const languages: Record<string, { server: string; id: string }> = {
 	".cjs": { server: "node", id: "javascript" },
 };
 
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 class LspClient {
 	private child: ChildProcessWithoutNullStreams;
 	private root: string;
@@ -47,7 +58,8 @@ class LspClient {
 	private nextId = 0;
 	private pending = new Map<number | string | null, { resolve: (value: any) => void; reject: (error: Error) => void }>();
 	private documents = new Map<string, number>();
-	private diagnostics = new Map<string, unknown[]>();
+	private diagnostics = new Map<string, Diagnostic[]>();
+	alive = true;
 
 	constructor(server: ServerConfig, root: string) {
 		this.root = root;
@@ -100,6 +112,7 @@ class LspClient {
 	}
 
 	private fail(error: Error) {
+		this.alive = false;
 		for (const request of this.pending.values()) request.reject(error);
 		this.pending.clear();
 	}
@@ -142,7 +155,9 @@ class LspClient {
 		}
 	}
 
-	getDiagnostics(uri: string) {
+	// Servers always publish (even an empty list) after open/change, so wait for it.
+	async getDiagnostics(uri: string, timeout = 3000) {
+		for (let waited = 0; !this.diagnostics.has(uri) && waited < timeout && this.alive; waited += 50) await pause(50);
 		return this.diagnostics.get(uri) ?? [];
 	}
 
@@ -161,7 +176,26 @@ class LspClient {
 }
 
 const clients = new Map<string, LspClient>();
-const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function clientFor(language: { server: string }) {
+	let client = clients.get(language.server);
+	if (client && !client.alive) client = undefined;
+	if (!client) {
+		const server = servers[language.server]!;
+		client = new LspClient(server, process.cwd());
+		clients.set(language.server, client);
+		try {
+			await client.start(server.initializationOptions);
+		} catch (error) {
+			clients.delete(language.server);
+			throw new Error(`Failed to start ${server.command}: ${(error as Error).message}`);
+		}
+	}
+	return client;
+}
+
+const format = (file: string, d: Diagnostic) =>
+	`${relative(process.cwd(), file)}:${d.range.start.line + 1}:${d.range.start.character + 1} ${d.message}${d.code ? ` [${d.code}]` : ""}`;
 
 const lspTool = defineTool({
 	name: "lsp",
@@ -177,22 +211,13 @@ const lspTool = defineTool({
 		const file = resolve(params.file);
 		const language = languages[extname(file).toLowerCase()];
 		if (!language) throw new Error(`No LSP mapping for ${extname(file)}`);
-		const server = config.servers[language.server];
-		if (!server) throw new Error(`No '${language.server}' server in ~/.pi/agent/lsp.json`);
-
-		let client = clients.get(language.server);
-		if (!client) {
-			client = new LspClient(server, process.cwd());
-			clients.set(language.server, client);
-			await client.start(server.initializationOptions);
-		}
+		const client = await clientFor(language);
 
 		const uri = pathToFileURL(file).href;
 		client.open(uri, language.id, readFileSync(file, "utf8"));
 		let result: unknown;
 		if (params.action === "diagnostics") {
-			await pause(750);
-			result = client.getDiagnostics(uri);
+			result = (await client.getDiagnostics(uri)).map((d) => format(file, d));
 		} else {
 			if (params.line === undefined || params.character === undefined) {
 				throw new Error(`${params.action} requires line and character`);
@@ -219,6 +244,28 @@ const lspTool = defineTool({
 
 export default function (pi: ExtensionAPI) {
 	pi.registerTool(lspTool);
+
+	// Append errors for the edited file to edit/write results so the agent sees them immediately.
+	pi.on("tool_result", async (event) => {
+		if ((event.toolName !== "edit" && event.toolName !== "write") || event.isError) return;
+		const raw = (event.input as { path?: unknown }).path;
+		if (typeof raw !== "string") return;
+		const file = resolve(raw.replace(/^@/, ""));
+		const language = languages[extname(file).toLowerCase()];
+		if (!language) return;
+		try {
+			const client = await clientFor(language);
+			const uri = pathToFileURL(file).href;
+			client.open(uri, language.id, readFileSync(file, "utf8"));
+			const errors = (await client.getDiagnostics(uri)).filter((d) => d.severity === 1);
+			const text = errors.length
+				? `LSP: ${errors.length} error(s)\n${errors.slice(0, 10).map((d) => format(file, d)).join("\n")}`
+				: `LSP: no errors in ${relative(process.cwd(), file)}`;
+			return { content: [...event.content, { type: "text" as const, text }] };
+		} catch {
+			// Server missing or failed: skip silently, edits must not break.
+		}
+	});
 	pi.on("session_shutdown", async () => {
 		await Promise.all([...clients.values()].map((client) => client.stop()));
 		clients.clear();
