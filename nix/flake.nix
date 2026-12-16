@@ -137,6 +137,7 @@
               gcc
               gnumake
               gnupg
+              gopls
               # herdr
               imagemagick
               jq
@@ -160,9 +161,14 @@
               '')
               pngpaste
               pomerium-cli
+              python3Packages.python-lsp-server
               ripgrep
+              rust-analyzer
               tenv
+              terraform-ls
               tree-sitter
+              typescript
+              typescript-language-server
               uv
               watch
               wget
