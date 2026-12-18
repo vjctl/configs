@@ -8,5 +8,5 @@
 </div>
 
 ```sh
-sudo bash +x ./nix.sh
+sudo -E bash +x nix/nix.sh
 ```

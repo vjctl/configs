@@ -12,9 +12,10 @@
 
     pi.url = "github:earendil-works/pi/stable";
     paseo.url = "github:getpaseo/paseo";
+    maki.url = "github:tontinton/maki";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, pi, paseo }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, pi, paseo, maki }:
   let
     sudoUser = builtins.getEnv "SUDO_USER";
     username =
@@ -147,6 +148,7 @@
               kubectl
               kubernetes-helm
               lazygit
+              maki.packages.${system}.default
               nodejs_latest
               neovim
               nono

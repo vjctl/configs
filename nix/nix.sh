@@ -34,6 +34,17 @@ if [ -e "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh" ]; then
   . "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 fi
 
+# Let the nix-daemon trust the proxy CA
+CUSTOM_CONF="/etc/nix/nix.custom.conf"
+if [ -n "${NIX_SSL_CERT_FILE:-}" ] && ! grep -q '^impure-env' "$CUSTOM_CONF" 2>/dev/null; then
+  echo "Adding NIX_SSL_CERT_FILE to $CUSTOM_CONF"
+  tee -a "$CUSTOM_CONF" >/dev/null <<EOF
+extra-experimental-features = configurable-impure-env
+impure-env = NIX_SSL_CERT_FILE=$NIX_SSL_CERT_FILE
+EOF
+  launchctl kickstart -k system/systems.determinate.nix-daemon
+fi
+
 echo "Setting up Nix $CONFIG_DIR"
 mkdir -p "$CONFIG_DIR"
 cp "$SCRIPT_DIR/flake.nix" "$CONFIG_DIR/flake.nix"
