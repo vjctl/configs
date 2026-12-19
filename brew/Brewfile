@@ -51,6 +51,8 @@ brew "tree"
 brew "watch"
 # Internet file retriever
 brew "wget"
+# Access X11 clipboards from the command-line
+brew "xclip"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # UNIX shell (command interpreter)
