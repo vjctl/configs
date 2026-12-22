@@ -480,6 +480,19 @@
                   "backend": null,
                   "reason": null,
                   "timeout_secs": null
+                },
+                {
+                  "argv": {
+                    "exact": null,
+                    "prefix": [
+                      "api"
+                    ],
+                    "contains": null
+                  },
+                  "env": {},
+                  "backend": null,
+                  "reason": null,
+                  "timeout_secs": null
                 }
               ]
             }
