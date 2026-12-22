@@ -188,16 +188,22 @@ function sourcedAt(root: Component, lines: readonly string[], row: number): { fo
 		}
 		const record = (component as Partial<ContainerInternals>).childLines;
 		// A container that decorates its children's lines (padding, a frame) can't be walked into.
-		if (!record || record.lines.length !== rendered.length || !sameLine(rendered[line] ?? "", record.lines[line] ?? "")) return at();
+		if (!record || record.height !== rendered.length) return at();
 		let top = 0;
-		const index = record.parts.findIndex((part) => {
-			if (line < top + part.length) return true;
-			top += part.length;
-			return false;
-		});
-		if (index < 0) return at();
+		let part: readonly string[] | undefined;
+		let index = 0;
+		for (const entry of record.entries) {
+			const height = entry.kind === "lines" ? entry.lines.length : entry.childLines.height;
+			if (line < top + height) {
+				part = entry.kind === "lines" ? entry.lines : entry.childLines.joinLines();
+				break;
+			}
+			top += height;
+			index++;
+		}
+		if (!part || !sameLine(rendered[line] ?? "", part[line - top] ?? "")) return at();
 		component = record.children[index];
-		rendered = undecorated(record.parts[index]);
+		rendered = undecorated(part);
 		line -= top;
 		visit();
 	}

@@ -195,12 +195,19 @@ export interface LayoutBoxInternals {
 }
 
 /**
- * A `Container`'s private record of its last render: each child and the lines it gave. The
- * container's own output is `lines`, the parts joined in order. `copy.selection-source`
- * walks it to find the component behind a content row.
+ * A `Container`'s private record of its last render: each child and its output, `height` lines in
+ * all. A plain `Container` child is kept as its own record, joined only when asked for.
+ * `copy.selection-source` walks it to find the component behind a content row.
  */
 export interface ContainerInternals {
-	childLines?: { children: readonly Component[]; parts: readonly (readonly string[])[]; lines: readonly string[] };
+	childLines?: ChildLinesInternals;
+}
+
+export interface ChildLinesInternals {
+	children: readonly Component[];
+	entries: readonly ({ kind: "lines"; lines: readonly string[] } | { kind: "nested"; childLines: ChildLinesInternals })[];
+	height: number;
+	joinLines(): readonly string[];
 }
 
 /** The private `TuiAltScreen` selection state that `copy` selection layers read. */
