@@ -20,6 +20,8 @@
 	prune = true
 [credential]
 	gitHubAccountFiltering = false
+[alias]
+	cleanup = "!git branch -vv | grep -v '^[*+]' | grep ': gone]' | awk '{print $1}' | xargs -r git branch -D"
 
 [include]
 	path = "~/.config/git/config.local"
