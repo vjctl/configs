@@ -139,6 +139,7 @@
               gnumake
               gnupg
               gopls
+              goose-cli
               # herdr
               imagemagick
               jq
@@ -148,7 +149,7 @@
               kubectl
               kubernetes-helm
               lazygit
-              maki.packages.${system}.default
+              # maki.packages.${system}.default
               nodejs_latest
               neovim
               nono
